@@ -110,12 +110,18 @@ const changed = throttle(async (id) => {
 
   // const el = document.getElementById(id);
   // const value = el.value;
-  // const url = `https://triggmagic.ngrok.io/?${id}=${value}`;
-  let url = `https://triggmagic.ngrok.io/?`;
+  // const url = `https://example.ngrok.io/?${id}=${value}`;
+  // the robot server's host comes from the page address: ?host=...
+  const host = new URLSearchParams(window.location.search).get("host");
+  let url = `https://${host}/?`;
 
   // cruise ship mode
   if (window.location.port === "8000") {
     url = `http://${window.location.hostname}:5001/?`;
+  } else if (!host) {
+    const message = "No robot server set: open this page with ?host=YOUR-SERVER-HOST";
+    alert(message);
+    throw new Error(message);
   }
 
   document.querySelectorAll("input").forEach((el) => {
